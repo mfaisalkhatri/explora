@@ -50,3 +50,10 @@ test("Playwright is bundled and Chrome installation no longer uses settings over
     /installChrome\(extensionContext\.extensionPath\)/,
   );
 });
+
+test("Marketplace package declares the source repository", () => {
+  assert.deepEqual(manifest.repository, {
+    type: "git",
+    url: "https://github.com/mfaisalkhatri/explora.git",
+  });
+});

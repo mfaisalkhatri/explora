@@ -22,13 +22,7 @@ const vsceCli = path.join(
 );
 
 await mkdir(outputDirectory, { recursive: true });
-run(process.execPath, [
-  vsceCli,
-  "package",
-  "--allow-missing-repository",
-  "--out",
-  packageFile,
-]);
+run(process.execPath, [vsceCli, "package", "--out", packageFile]);
 
 if (process.argv.includes("--install")) {
   run("code", ["--install-extension", packageFile, "--force"]);
