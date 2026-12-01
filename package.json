@@ -114,16 +114,21 @@
     }
   },
   "scripts": {
+    "prepare": "husky",
     "clean": "node scripts/clean.mjs",
     "compile": "npm run clean && tsc -p ./",
     "watch": "tsc -watch -p ./",
     "lint": "eslint src test eslint.config.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "link:check": "markdown-link-check README.md CHANGELOG.md",
     "test": "npm run compile && node --test test/*.test.cjs",
     "vscode:prepublish": "npm run compile",
     "vscode:package": "node scripts/package-extension.mjs",
     "vscode:install": "node scripts/package-extension.mjs --install"
+  },
+  "lint-staged": {
+    "*.{cjs,js,json,md,mjs,ts,yaml,yml}": "prettier --check"
   },
   "dependencies": {
     "chrome-launcher": "^1.2.3",
@@ -137,6 +142,9 @@
     "@vscode/vsce": "^3.7.1",
     "eslint": "^10.15.0",
     "globals": "^15.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "markdown-link-check": "^3.15.0",
     "prettier": "^3.4.2",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.19.0"

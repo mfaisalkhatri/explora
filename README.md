@@ -95,21 +95,23 @@ Browser monitoring can be disabled in **Network**. Explora records request route
 1. Create a focused branch and keep changes scoped to the issue being addressed.
 2. Follow the existing TypeScript patterns, naming, formatting, and error-handling conventions. Keep privacy in mind: do not record field values, query-string secrets, or request/response bodies.
 3. Add or update focused tests for behavior changes.
-4. Run the project checks:
+4. Before committing, the installed Git pre-commit hook checks Markdown links and runs Prettier validation on staged files. Install dependencies with `npm install` to install the hook.
+5. Run the project checks:
 
    ```sh
    npm test
    npm run lint
    npm run format:check
+   npm run link:check
    ```
 
-5. For UI or session workflow changes, verify the behavior in the Extension Development Host. If the contribution changes packaging or installation, also run `npm run vscode:package` or `npm run vscode:install`.
+6. For UI or session workflow changes, verify the behavior in the Extension Development Host. If the contribution changes packaging or installation, also run `npm run vscode:package` or `npm run vscode:install`.
 
 `npm run compile` builds the extension, `npm run watch` runs the TypeScript compiler in watch mode, and `npm run format` formats the project.
 
 ## License
 
-Explora is distributed under the MIT License. See the `LICENSE` file in the project root for the full license text.
+Explora is distributed under the MIT License. See [LICENSE](./LICENSE) for the full license text.
 
 ## Session files
 
