@@ -109,7 +109,7 @@ Browser monitoring can be disabled in **Network**. Explora records request route
 
 `npm run compile` builds the extension, `npm run watch` runs the TypeScript compiler in watch mode, and `npm run format` formats the project.
 
-The manually triggered **Publish VS Code Extension** GitHub Actions workflow publishes the packaged VSIX to the Marketplace and creates a GitHub Release tagged `v<version>`. The release attaches the VSIX and uses the matching version section from `CHANGELOG.md` as its release description.
+The manually triggered **Publish VS Code Extension** GitHub Actions workflow publishes the packaged VSIX to the Marketplace. After it succeeds on `main`, the separate **Create GitHub Release** workflow creates a release tagged `v<version>`, attaches the VSIX, and uses the matching version section from `CHANGELOG.md` as its release description.
 
 ## License
 

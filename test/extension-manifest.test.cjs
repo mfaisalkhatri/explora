@@ -7,6 +7,10 @@ const publishWorkflow = fs.readFileSync(
   path.join(__dirname, "../.github/workflows/publish.yml"),
   "utf8",
 );
+const releaseWorkflow = fs.readFileSync(
+  path.join(__dirname, "../.github/workflows/release.yml"),
+  "utf8",
+);
 const packageScript = fs.readFileSync(
   path.join(__dirname, "../scripts/package-extension.mjs"),
   "utf8",
@@ -78,11 +82,18 @@ test("Publishing workflow creates a versioned VSIX GitHub release with changelog
     packageScript,
     /explora-manual-exploratory-testing-\$\{manifest\.version\}\.vsix/,
   );
-  assert.match(publishWorkflow, /contents:\s*write/);
-  assert.match(publishWorkflow, /uses: softprops\/action-gh-release@v2/);
-  assert.match(publishWorkflow, /body_path: dist\/release-notes\.md/);
+  assert.match(publishWorkflow, /npx @vscode\/vsce publish --oidc/);
+  assert.doesNotMatch(publishWorkflow, /action-gh-release/);
+  assert.match(releaseWorkflow, /workflow_run:/);
   assert.match(
-    publishWorkflow,
+    releaseWorkflow,
+    /github\.event\.workflow_run\.conclusion == 'success'/,
+  );
+  assert.match(releaseWorkflow, /contents:\s*write/);
+  assert.match(releaseWorkflow, /uses: softprops\/action-gh-release@v2/);
+  assert.match(releaseWorkflow, /body_path: dist\/release-notes\.md/);
+  assert.match(
+    releaseWorkflow,
     /files: dist\/explora-manual-exploratory-testing-\$\{\{ steps\.metadata\.outputs\.version \}\}\.vsix/,
   );
 });

@@ -1,0 +1,49 @@
+name: Create GitHub Release
+
+on:
+  workflow_run:
+    workflows: ["Publish VS Code Extension"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout published source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Package extension
+        run: npm run vscode:package
+
+      - name: Read extension version
+        id: metadata
+        run: node -e 'process.stdout.write(`version=${require("./package.json").version}\n`)' >> "$GITHUB_OUTPUT"
+
+      - name: Extract release notes
+        run: node scripts/extract-release-notes.mjs "${{ steps.metadata.outputs.version }}" dist/release-notes.md
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.metadata.outputs.version }}
+          name: Explora v${{ steps.metadata.outputs.version }}
+          body_path: dist/release-notes.md
+          files: dist/explora-manual-exploratory-testing-${{ steps.metadata.outputs.version }}.vsix
+          fail_on_unmatched_files: true
+          generate_release_notes: false
