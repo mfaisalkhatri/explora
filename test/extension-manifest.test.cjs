@@ -84,7 +84,9 @@ test("Publishing workflow creates a versioned VSIX GitHub release with changelog
   );
   assert.match(publishWorkflow, /npx @vscode\/vsce publish --oidc/);
   assert.doesNotMatch(publishWorkflow, /action-gh-release/);
+  assert.match(releaseWorkflow, /workflow_dispatch:/);
   assert.match(releaseWorkflow, /workflow_run:/);
+  assert.match(releaseWorkflow, /github\.event_name == 'workflow_dispatch'/);
   assert.match(
     releaseWorkflow,
     /github\.event\.workflow_run\.conclusion == 'success'/,
