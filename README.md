@@ -4,6 +4,11 @@ Explora is a session-centric VS Code extension that helps testers explore web ap
 
 Use Explora to capture the context around a bug as you discover it: what you observed, which page or request was involved, how long an operation took, and the screenshot that illustrates the issue. When testing is finished, export the session as a shareable report.
 
+## Installation
+
+- Install [Explora](https://marketplace.visualstudio.com/items?itemName=mfaisalkhatri.explora-manual-testing) from the Visual Studio Code Marketplace
+- Alternatively, download the VSIX file from [GitHub Releases](https://github.com/mfaisalkhatri/explora/releases) and install it in VS Code using **Extensions: Install from VSIX...** from the Command Palette.
+
 ## Features
 
 - Start, pause, resume, and finish exploratory testing sessions.
