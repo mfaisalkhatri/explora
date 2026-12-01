@@ -7,6 +7,10 @@ const publishWorkflow = fs.readFileSync(
   path.join(__dirname, "../.github/workflows/publish.yml"),
   "utf8",
 );
+const packageScript = fs.readFileSync(
+  path.join(__dirname, "../scripts/package-extension.mjs"),
+  "utf8",
+);
 const extensionSource = fs.readFileSync(
   path.join(__dirname, "../src/extension.ts"),
   "utf8",
@@ -67,4 +71,18 @@ test("Marketplace publishing workflow uses VSCE OIDC with the supported CLI vers
   assert.match(manifest.devDependencies["@vscode/vsce"], /^\^4\./);
   assert.match(publishWorkflow, /id-token:\s*write/);
   assert.match(publishWorkflow, /npx @vscode\/vsce publish --oidc/);
+});
+
+test("Publishing workflow creates a versioned VSIX GitHub release with changelog notes", () => {
+  assert.match(
+    packageScript,
+    /explora-manual-exploratory-testing-\$\{manifest\.version\}\.vsix/,
+  );
+  assert.match(publishWorkflow, /contents:\s*write/);
+  assert.match(publishWorkflow, /uses: softprops\/action-gh-release@v2/);
+  assert.match(publishWorkflow, /body_path: dist\/release-notes\.md/);
+  assert.match(
+    publishWorkflow,
+    /files: dist\/explora-manual-exploratory-testing-\$\{\{ steps\.metadata\.outputs\.version \}\}\.vsix/,
+  );
 });

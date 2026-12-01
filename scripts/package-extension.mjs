@@ -11,7 +11,7 @@ const manifest = JSON.parse(
 const outputDirectory = path.join(projectDirectory, "dist");
 const packageFile = path.join(
   outputDirectory,
-  `${manifest.name}-${manifest.version}.vsix`,
+  `explora-manual-exploratory-testing-${manifest.version}.vsix`,
 );
 const vsceCli = path.join(
   projectDirectory,

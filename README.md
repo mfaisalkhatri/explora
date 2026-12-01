@@ -88,7 +88,7 @@ Browser monitoring can be disabled in **Network**. Explora records request route
 
 1. Install Node.js 20.19 or newer.
 2. Install dependencies with `npm install` (or `npm ci` for a clean install from the lockfile).
-3. To package and install the extension into the VS Code instance selected by the `code` CLI, run `npm run vscode:install`.
+3. To package and install the extension into the VS Code instance selected by the `code` CLI, run `npm run vscode:install`. Packaging creates `dist/explora-manual-exploratory-testing-<version>.vsix`, using the SemVer version in `package.json`.
 
 ### Before submitting a contribution
 
@@ -108,6 +108,8 @@ Browser monitoring can be disabled in **Network**. Explora records request route
 6. For UI or session workflow changes, verify the behavior in the Extension Development Host. If the contribution changes packaging or installation, also run `npm run vscode:package` or `npm run vscode:install`.
 
 `npm run compile` builds the extension, `npm run watch` runs the TypeScript compiler in watch mode, and `npm run format` formats the project.
+
+The manually triggered **Publish VS Code Extension** GitHub Actions workflow publishes the packaged VSIX to the Marketplace and creates a GitHub Release tagged `v<version>`. The release attaches the VSIX and uses the matching version section from `CHANGELOG.md` as its release description.
 
 ## License
 
