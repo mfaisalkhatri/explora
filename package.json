@@ -3,7 +3,7 @@
   "displayName": "Explora - Exploratory Testing Assistant",
   "description": "A session-centric tool that assists in manual exploratory testing",
   "version": "0.1.0",
-  "publisher": "explora",
+  "publisher": "mfaisalkhatri",
   "license": "MIT",
   "repository": {
     "type": "git",
