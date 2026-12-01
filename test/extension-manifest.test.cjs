@@ -3,6 +3,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const manifest = require("../package.json");
+const publishWorkflow = fs.readFileSync(
+  path.join(__dirname, "../.github/workflows/publish.yml"),
+  "utf8",
+);
 const extensionSource = fs.readFileSync(
   path.join(__dirname, "../src/extension.ts"),
   "utf8",
@@ -56,4 +60,10 @@ test("Marketplace package declares the source repository", () => {
     type: "git",
     url: "https://github.com/mfaisalkhatri/explora.git",
   });
+});
+
+test("Marketplace publishing workflow uses VSCE OIDC with the supported CLI version", () => {
+  assert.match(manifest.devDependencies["@vscode/vsce"], /^\^4\./);
+  assert.match(publishWorkflow, /id-token:\s*write/);
+  assert.match(publishWorkflow, /npx @vscode\/vsce publish --oidc/);
 });

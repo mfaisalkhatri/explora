@@ -24,7 +24,7 @@ jobs:
         run: npm ci
 
       - name: Verify VSCE version
-        run: npx vsce --version
+        run: npx @vscode/vsce --version
 
       - name: Publish extension
-        run: npx vsce publish --oidc
+        run: npx @vscode/vsce publish --oidc
