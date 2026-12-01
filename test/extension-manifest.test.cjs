@@ -1,0 +1,52 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+const manifest = require("../package.json");
+const extensionSource = fs.readFileSync(
+  path.join(__dirname, "../src/extension.ts"),
+  "utf8",
+);
+
+test("Explora is in the Activity Bar and opens the editor workspace", () => {
+  const command = manifest.contributes.commands.find(
+    (entry) => entry.command === "explora.openWorkspace",
+  );
+  const container = manifest.contributes.viewsContainers.activitybar.find(
+    (entry) => entry.id === "explora",
+  );
+  const launcher = manifest.contributes.views.explora.find(
+    (entry) => entry.id === "explora.launcher",
+  );
+
+  assert.ok(command);
+  assert.ok(container);
+  assert.ok(launcher);
+  assert.equal(container.icon, "resources/explora-icon.svg");
+  assert.match(extensionSource, /createTreeView\("explora\.launcher"/);
+  assert.match(extensionSource, /onDidChangeVisibility\(\(\{ visible \}\)/);
+  assert.doesNotMatch(extensionSource, /createStatusBarItem\(/);
+  assert.ok(
+    manifest.activationEvents.includes("onCommand:explora.openWorkspace"),
+  );
+  assert.ok(manifest.activationEvents.includes("onView:explora.launcher"));
+  assert.equal(manifest.displayName, "Explora - Exploratory Testing Assistant");
+  assert.equal(
+    manifest.description,
+    "A session-centric tool that assists in manual exploratory testing",
+  );
+});
+
+test("Playwright is bundled and Chrome installation no longer uses settings overrides", () => {
+  assert.ok(manifest.dependencies.playwright);
+  assert.equal(manifest.contributes.configuration, undefined);
+  assert.match(extensionSource, /Installing Chrome for Explora/);
+  assert.match(
+    extensionSource,
+    /Chrome is getting installed\. This may take a few minutes\./,
+  );
+  assert.match(
+    extensionSource,
+    /installChrome\(extensionContext\.extensionPath\)/,
+  );
+});

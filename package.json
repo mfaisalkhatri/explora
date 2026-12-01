@@ -1,0 +1,140 @@
+{
+  "name": "explora-manual-testing",
+  "displayName": "Explora - Exploratory Testing Assistant",
+  "description": "A session-centric tool that assists in manual exploratory testing",
+  "version": "0.1.0",
+  "publisher": "explora",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Testing"
+  ],
+    "keywords": [
+    "testing",
+    "exploratory-testing",
+    "qa",
+    "software-testing",
+    "manual testing"
+  ],
+  "activationEvents": [
+    "onCommand:explora.openWorkspace",
+    "onCommand:explora.startSession",
+    "onCommand:explora.launchChrome",
+    "onView:explora.launcher"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "images/icon.png",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "explora",
+          "title": "Explora",
+          "icon": "resources/explora-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "explora": [
+        {
+          "id": "explora.launcher",
+          "name": "Testing Workspace",
+          "icon": "resources/explora-icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "explora.openWorkspace",
+        "title": "Explora: Open Testing Workspace in Editor"
+      },
+      {
+        "command": "explora.startSession",
+        "title": "Explora: Start Session"
+      },
+      {
+        "command": "explora.pauseSession",
+        "title": "Explora: Pause Session"
+      },
+      {
+        "command": "explora.resumeSession",
+        "title": "Explora: Resume Session"
+      },
+      {
+        "command": "explora.finishSession",
+        "title": "Explora: Finish Session"
+      },
+      {
+        "command": "explora.captureScreenshot",
+        "title": "Explora: Capture Screenshot"
+      },
+      {
+        "command": "explora.launchChrome",
+        "title": "Explora: Launch Chrome for Session"
+      },
+      {
+        "command": "explora.exportSession",
+        "title": "Explora: Export Session ZIP"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "explora.openWorkspace",
+        "key": "ctrl+alt+e",
+        "mac": "cmd+alt+e"
+      },
+      {
+        "command": "explora.captureScreenshot",
+        "key": "ctrl+alt+s",
+        "mac": "cmd+alt+s",
+        "when": "explora.sessionActive"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "explora.pauseSession",
+          "when": "explora.sessionActive"
+        },
+        {
+          "command": "explora.resumeSession",
+          "when": "explora.sessionPaused"
+        },
+        {
+          "command": "explora.finishSession",
+          "when": "explora.sessionActive || explora.sessionPaused"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "compile": "npm run clean && tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src test eslint.config.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run compile && node --test test/*.test.cjs",
+    "vscode:prepublish": "npm run compile",
+    "vscode:package": "node scripts/package-extension.mjs",
+    "vscode:install": "node scripts/package-extension.mjs --install"
+  },
+  "dependencies": {
+    "chrome-launcher": "^1.2.3",
+    "fflate": "^0.8.2",
+    "playwright": "^1.65.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "eslint": "^10.15.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0"
+  }
+}

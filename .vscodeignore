@@ -1,0 +1,12 @@
+.gitignore
+.vscode/**
+src/**
+scripts/**
+test/**
+.github/**
+eslint.config.mjs
+.prettierignore
+tsconfig.json
+**/*.map
+**/*.ts
+dist/*.vsix
